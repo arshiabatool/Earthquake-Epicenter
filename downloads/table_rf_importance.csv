@@ -1,0 +1,8 @@
+Predictor,Permutation_importance_RMSE_increase
+nbr_past_shallow,0.2887295267787273
+dist_core_km,0.05175370725620858
+past_shallow_count,0.04387245558949954
+dist_deep_nest_km,0.017681442261264002
+past_max_mag,0.01597851694410048
+past_mean_depth,0.0019343605531055338
+past_deep_count,0.0013456122434109476

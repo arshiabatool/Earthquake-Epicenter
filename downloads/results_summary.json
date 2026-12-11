@@ -1,0 +1,62 @@
+{
+ "n_downloaded": 7001,
+ "n_after_dedupe": 7001,
+ "n_events": 7001,
+ "n_shallow": 3015,
+ "n_deep": 3986,
+ "magtype_share_mb": 0.9410084273675189,
+ "Mc_all": 4.4,
+ "Mc_blocks": {
+  "2000-2009": 4.2,
+  "2010-2017": 4.3,
+  "2018-2025": 4.4
+ },
+ "b_value": 1.2977638269429181,
+ "n_above_Mc": 3270,
+ "n_mainshocks": 2104,
+ "pct_removed": 69.9471504070847,
+ "n_ms_shallow": 1477,
+ "n_ms_deep": 627,
+ "study_area_km2": 2868224.4643896497,
+ "lisa_Shallow <=70 km (declustered)": {
+  "HH": 97,
+  "LH": 19,
+  "LL": 302,
+  "HL": 5,
+  "GiHot": 118,
+  "GiCold": 388
+ },
+ "lisa_Deep >70 km (declustered)": {
+  "HH": 36,
+  "LH": 7,
+  "LL": 880,
+  "HL": 7,
+  "GiHot": 43,
+  "GiCold": 888
+ },
+ "lisa_All events (declustered)": {
+  "HH": 73,
+  "LH": 9,
+  "LL": 353,
+  "HL": 4,
+  "GiHot": 81,
+  "GiCold": 397
+ },
+ "kriging_cells": 186,
+ "kriging_source": "shallow declustered",
+ "krig_cv_rmse": 0.18992324337679617,
+ "krig_cv_baseline_sd": 0.19214434438282665,
+ "krig_cv_r": 0.2208025543304131,
+ "krig_cv_mean_error": 0.0009325788683997254,
+ "krig_model": "Spherical",
+ "core_threshold": 4.199999999999989,
+ "n_core_cells": 31,
+ "nest_cell_lonlat": [
+  71.75,
+  37.25
+ ],
+ "ols_in_sample_R2": 0.47286790695731706,
+ "ols_in_sample_resid_moran": 0.09899984068817157,
+ "n_target_events": 806,
+ "frac_zero_cells": 0.6777777777777778
+}
