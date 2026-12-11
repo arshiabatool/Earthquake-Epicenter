@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spatial Clusters of Earthquakes in Pakistan, 2000–2025</title>
+<meta name="description" content="Interactive explorer: point patterns, Moran's I, LISA, Gi*, kriging and OLS vs Random Forest for USGS earthquakes in Pakistan and surroundings.">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav>
+    <strong>Earthquake clusters · Pakistan</strong>
+    <a href="#explorer">Explorer</a><a href="#results">Results</a><a href="#tables">Tables</a><a href="#figures">Figures</a><a href="#method">Method</a><a href="#downloads">Downloads</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Spatial Analytical Methods · NUST Islamabad</p>
+  <h1>Exploring Spatial Clusters of Earthquakes in Pakistan, 2000–2025</h1>
+  <p class="sub">OLS and machine learning approach on the USGS ComCat catalogue (M ≥ 4.0, 23–38°N, 60–78°E)</p>
+  <p class="authors">Group members: <em>[add names and registration numbers]</em> · Instructor: <em>[instructor's name]</em></p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section id="explorer">
+  <h2>Interactive explorer</h2>
+  <p class="lead">Filter the epicentres, then switch the grid layer to see counts, LISA clusters, Gi* hot spots or model predictions on the 0.5° grid. Hover over a cell or an event for details.</p>
+  <div class="explorer">
+    <aside class="panel">
+      <h3>Epicentres</h3>
+      <label class="chk"><input type="checkbox" id="showEv" checked> Show events</label>
+      <fieldset><legend>Depth class</legend>
+        <label class="chk"><input type="checkbox" id="fShallow" checked> <i class="dot sh"></i> Shallow ≤ 70 km</label>
+        <label class="chk"><input type="checkbox" id="fDeep" checked> <i class="dot dp"></i> Deep &gt; 70 km</label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="fMain"> Mainshocks only (declustered)</label>
+      <div class="rng"><label>Magnitude ≥ <b id="magV">4.0</b></label><input type="range" id="magMin" min="4" max="7.5" step="0.1" value="4"></div>
+      <div class="rng"><label>Year from <b id="y0V">2000</b></label><input type="range" id="y0" min="2000" max="2025" step="1" value="2000"></div>
+      <div class="rng"><label>Year to <b id="y1V">2025</b></label><input type="range" id="y1" min="2000" max="2025" step="1" value="2025"></div>
+      <p class="count"><b id="nShown">0</b> events shown</p>
+      <h3>Grid layer (0.5°)</h3>
+      <select id="layer">
+        <option value="none">None</option>
+        <option value="lisa_sh" selected>LISA clusters – shallow (declustered)</option>
+        <option value="lisa_dp">LISA clusters – deep (declustered)</option>
+        <option value="gi_sh">Gi* z-score – shallow</option>
+        <option value="gi_dp">Gi* z-score – deep</option>
+        <option value="n_sh">Count – shallow mainshocks</option>
+        <option value="n_dp">Count – deep mainshocks</option>
+        <option value="n_all">Count – all mainshocks</option>
+        <option value="future">Observed 2013–2025 shallow count</option>
+        <option value="ols">OLS prediction (block CV)</option>
+        <option value="rf">Random Forest prediction (block CV)</option>
+      </select>
+      <label class="rng"><span>Layer opacity <b id="opV">0.65</b></span><input type="range" id="op" min="0.1" max="1" step="0.05" value="0.65"></label>
+      <div id="legend" class="legend"></div>
+      <button id="reset">Reset filters</button>
+    </aside>
+    <div class="mapwrap"><div id="map"></div></div>
+  </div>
+  <div class="charts">
+    <div class="card"><h3>Events per year <small>(follows filters)</small></h3><canvas id="cYear" height="170"></canvas></div>
+    <div class="card"><h3>Magnitude–frequency <small>(log count)</small></h3><canvas id="cMag" height="170"></canvas></div>
+    <div class="card"><h3>Depth distribution</h3><canvas id="cDepth" height="170"></canvas></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Key findings</h2>
+  <div class="grid3" id="findings"></div>
+</section>
+
+<section id="tables">
+  <h2>Result tables</h2>
+  <div class="tabs" id="tabbar"></div>
+  <div id="tablehost" class="tablehost"></div>
+</section>
+
+<section id="figures">
+  <h2>Figures</h2>
+  <p class="lead">Click any figure to enlarge.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="method">
+  <h2>Method in brief</h2>
+  <ol class="steps">
+    <li><b>Prepare.</b> Project to UTM 42N, split at 70 km depth, remove aftershocks with Gardner–Knopoff (1974) declustering (2,104 mainshocks kept).</li>
+    <li><b>Point patterns.</b> Average nearest neighbour ratio, Ripley's K/L with Monte Carlo envelopes, kernel density.</li>
+    <li><b>Global autocorrelation.</b> Moran's I and Geary's C on a 0.5° grid (1,080 cells), queen and kNN-8 weights, 999 permutations.</li>
+    <li><b>Local clusters.</b> LISA and Getis-Ord Gi* hot and cold spots.</li>
+    <li><b>Geostatistics.</b> Semivariograms and ordinary kriging, checked by leave-one-out cross-validation.</li>
+    <li><b>Models.</b> OLS baseline vs Random Forest, 5-fold spatial block cross-validation on 4°×4° blocks; predictors from 2000–2012, target is the 2013–2025 shallow count.</li>
+  </ol>
+  <p class="note"><b>Limits.</b> Fault, strain, DEM and geology layers were not available, so predictors come from the catalogue only. Random Forest did not beat OLS. The kriged magnitude surface has little predictive skill. Makran coast: no High-High cluster was confirmed.</p>
+</section>
+
+<section id="downloads">
+  <h2>Downloads</h2>
+  <ul class="dl" id="dl"></ul>
+</section>
+
+<footer>Data: USGS ComCat. Analysis in Python (pyproj, libpysal, esda, scikit-learn, statsmodels). Basemap © OpenStreetMap contributors.</footer>
+<div id="lightbox" hidden><img alt=""><p></p></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/chart.umd.js"></script>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
